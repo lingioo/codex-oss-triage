@@ -1,0 +1,46 @@
+{
+  "name": "codex-oss-triage",
+  "version": "0.1.0",
+  "description": "Turn an open-source backlog into Codex-ready, repository-grounded work briefs.",
+  "type": "module",
+  "bin": {
+    "codex-oss-triage": "./bin/codex-oss-triage.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "lint": "node scripts/lint.mjs",
+    "demo": "node bin/codex-oss-triage.js --repo lingioo/codex-oss-triage --local . --input examples/sample-issues.json --out examples/demo-output --limit 5 --format both"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "codex",
+    "open-source",
+    "maintainers",
+    "triage",
+    "github",
+    "issues",
+    "pull-requests",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lingioo/codex-oss-triage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lingioo/codex-oss-triage/issues"
+  },
+  "homepage": "https://lingioo.github.io/codex-oss-triage/"
+}

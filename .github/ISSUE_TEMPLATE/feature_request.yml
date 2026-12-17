@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest a workflow, source adapter, or improvement.
+title: "Feature: "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or workflow
+      description: What are you trying to do, and where does the current tool get in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: A concrete example of the command or output you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or simpler options you have tried.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Fit
+      options:
+        - label: This can stay deterministic and dependency-free.
+          required: false
+        - label: This does not require calling an LLM from the CLI by default.
+          required: false

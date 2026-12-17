@@ -1,1 +1,20 @@
+# Dependencies
 node_modules/
+
+# Generated triage output (use --out outside the repository if you want to commit it)
+triage/
+triage-out/
+.triage/
+
+# Logs and local environment
+*.log
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

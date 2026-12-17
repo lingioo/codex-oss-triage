@@ -1,0 +1,640 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T19:42:15.576Z",
+  "tool": {
+    "name": "codex-oss-triage",
+    "version": "0.1.0"
+  },
+  "repository": {
+    "fullName": "lingioo/codex-oss-triage",
+    "owner": "lingioo",
+    "name": "codex-oss-triage",
+    "url": "https://github.com/lingioo/codex-oss-triage",
+    "description": "",
+    "defaultBranch": "main",
+    "stars": null,
+    "forks": null,
+    "openIssues": null,
+    "language": null
+  },
+  "stats": {
+    "fetched": 5,
+    "afterFilters": 5,
+    "included": 5,
+    "scannedFiles": 39,
+    "byType": {
+      "security": 1,
+      "review": 1,
+      "feature": 1,
+      "bug": 1,
+      "docs": 1
+    },
+    "byPriority": {
+      "high": 1,
+      "medium": 1,
+      "low": 3
+    },
+    "pullRequests": 1
+  },
+  "items": [
+    {
+      "kind": "issue",
+      "type": "security",
+      "number": 98,
+      "title": "Security: avoid echoing API response messages in errors",
+      "url": "https://github.com/lingioo/codex-oss-triage/issues/98",
+      "author": "maintainer-demo",
+      "createdAt": "2026-09-01T08:00:00Z",
+      "updatedAt": "2026-12-15T09:30:00Z",
+      "ageDays": 107,
+      "labels": [
+        "security",
+        "high",
+        "needs triage"
+      ],
+      "comments": 5,
+      "reactions": 3,
+      "draft": false,
+      "score": 69,
+      "priority": "high",
+      "reasons": [
+        {
+          "code": "security",
+          "label": "Security-related issue",
+          "points": 25
+        },
+        {
+          "code": "high-label",
+          "label": "High-priority label",
+          "points": 10
+        },
+        {
+          "code": "needs-triage",
+          "label": "Needs triage",
+          "points": 5
+        },
+        {
+          "code": "age",
+          "label": "Open for 107 days",
+          "points": 17
+        },
+        {
+          "code": "reactions",
+          "label": "3 reactions",
+          "points": 6
+        },
+        {
+          "code": "discussion",
+          "label": "5 comments",
+          "points": 2
+        },
+        {
+          "code": "unassigned",
+          "label": "No assignee yet",
+          "points": 4
+        }
+      ],
+      "likelyFiles": [
+        {
+          "path": "src/github.js",
+          "score": 81.8,
+          "pathBoosted": true,
+          "matched": [
+            "response",
+            "api",
+            "githuberror",
+            "githubrequest",
+            "triage",
+            "message"
+          ]
+        },
+        {
+          "path": "src/render.js",
+          "score": 56.8,
+          "pathBoosted": true,
+          "matched": [
+            "avoid",
+            "api",
+            "security",
+            "end",
+            "details",
+            "triage"
+          ]
+        },
+        {
+          "path": "test/github.test.js",
+          "score": 56.3,
+          "pathBoosted": true,
+          "matched": [
+            "errors",
+            "response",
+            "api",
+            "githuberror",
+            "githubrequest",
+            "triage"
+          ]
+        },
+        {
+          "path": "test/triage.test.js",
+          "score": 43.3,
+          "pathBoosted": true,
+          "matched": [
+            "response",
+            "api",
+            "high",
+            "triage",
+            "status",
+            "add"
+          ]
+        },
+        {
+          "path": "src/score.js",
+          "score": 36.2,
+          "pathBoosted": true,
+          "matched": [
+            "security",
+            "high",
+            "proposal",
+            "related",
+            "secrets",
+            "triage"
+          ]
+        }
+      ],
+      "bodyExcerpt": "## Problem\n\n`githubRequest` currently copies `body.message` into thrown `GitHubError` messages. A proxy or misconfigured endpoint could include request details or secrets in that field, which may then end up in logs or generated triage artifacts.\n\n## Proposal\n\n- Keep the HTTP status and URL in errors.\n- Redact token-like values before surfacing an API message.\n- Add tests covering token-like strings in an error payload.\n\nRelated code: `src/github.js`.",
+      "fileName": "issue-98.md"
+    },
+    {
+      "kind": "pull",
+      "type": "review",
+      "number": 104,
+      "title": "Add JSON Schema for report.json",
+      "url": "https://github.com/lingioo/codex-oss-triage/pull/104",
+      "author": "contributor-demo",
+      "createdAt": "2026-12-10T11:30:00Z",
+      "updatedAt": "2026-12-16T11:30:00Z",
+      "ageDays": 7,
+      "labels": [
+        "needs review",
+        "breaking"
+      ],
+      "comments": 3,
+      "reactions": 2,
+      "draft": false,
+      "score": 36,
+      "priority": "medium",
+      "reasons": [
+        {
+          "code": "breaking",
+          "label": "Potentially breaking change",
+          "points": 8
+        },
+        {
+          "code": "age",
+          "label": "Open for 7 days",
+          "points": 1
+        },
+        {
+          "code": "reactions",
+          "label": "2 reactions",
+          "points": 4
+        },
+        {
+          "code": "discussion",
+          "label": "3 comments",
+          "points": 1
+        },
+        {
+          "code": "open-pr",
+          "label": "Open pull request",
+          "points": 8
+        },
+        {
+          "code": "review-requested",
+          "label": "Review requested",
+          "points": 8
+        },
+        {
+          "code": "needs-review",
+          "label": "Needs review label",
+          "points": 6
+        }
+      ],
+      "likelyFiles": [
+        {
+          "path": "README.md",
+          "score": 85.7,
+          "pathBoosted": true,
+          "matched": [
+            "schema",
+            "breaking",
+            "report",
+            "json",
+            "review",
+            "sample"
+          ]
+        },
+        {
+          "path": "src/render.js",
+          "score": 50.9,
+          "pathBoosted": false,
+          "matched": [
+            "add",
+            "report",
+            "json",
+            "review",
+            "changed",
+            "object"
+          ]
+        },
+        {
+          "path": "test/triage.test.js",
+          "score": 32.8,
+          "pathBoosted": false,
+          "matched": [
+            "add",
+            "report",
+            "json",
+            "review",
+            "adds",
+            "maintainer"
+          ]
+        },
+        {
+          "path": "package.json",
+          "score": 26.2,
+          "pathBoosted": true,
+          "matched": [
+            "json",
+            "tools",
+            "sample",
+            "format",
+            "readme"
+          ]
+        },
+        {
+          "path": "src/score.js",
+          "score": 24.5,
+          "pathBoosted": false,
+          "matched": [
+            "add",
+            "breaking",
+            "review",
+            "maintainer",
+            "readme"
+          ]
+        }
+      ],
+      "bodyExcerpt": "### What changed\n\n- Adds `schema/report.schema.json` for the v1 report format.\n- Validates a sample report in tests.\n- Documents the schema in `README.md`.\n\n### Why\n\nTools that consume `report.json` need a stable contract. This makes breaking changes visible in review.\n\n### Maintainer notes\n\nPlease check whether `schemaVersion` should be part of the top-level object only.",
+      "fileName": "pr-104.md"
+    },
+    {
+      "kind": "issue",
+      "type": "feature",
+      "number": 101,
+      "title": "Feature: support GitLab repositories as a source",
+      "url": "https://github.com/lingioo/codex-oss-triage/issues/101",
+      "author": "contributor-demo",
+      "createdAt": "2026-10-02T12:00:00Z",
+      "updatedAt": "2026-12-14T16:20:00Z",
+      "ageDays": 76,
+      "labels": [
+        "enhancement",
+        "help wanted"
+      ],
+      "comments": 4,
+      "reactions": 3,
+      "draft": false,
+      "score": 33,
+      "priority": "low",
+      "reasons": [
+        {
+          "code": "feature",
+          "label": "Feature request",
+          "points": 5
+        },
+        {
+          "code": "help-wanted",
+          "label": "Help wanted",
+          "points": 4
+        },
+        {
+          "code": "age",
+          "label": "Open for 76 days",
+          "points": 12
+        },
+        {
+          "code": "reactions",
+          "label": "3 reactions",
+          "points": 6
+        },
+        {
+          "code": "discussion",
+          "label": "4 comments",
+          "points": 2
+        },
+        {
+          "code": "unassigned",
+          "label": "No assignee yet",
+          "points": 4
+        }
+      ],
+      "likelyFiles": [
+        {
+          "path": "README.md",
+          "score": 103.7,
+          "pathBoosted": true,
+          "matched": [
+            "repositories",
+            "gitlab",
+            "source",
+            "wanted",
+            "help",
+            "first"
+          ]
+        },
+        {
+          "path": "src/cli.js",
+          "score": 75.6,
+          "pathBoosted": true,
+          "matched": [
+            "source",
+            "help",
+            "option",
+            "render",
+            "format",
+            "project"
+          ]
+        },
+        {
+          "path": "src/render.js",
+          "score": 68,
+          "pathBoosted": true,
+          "matched": [
+            "update",
+            "first",
+            "keep",
+            "render",
+            "format",
+            "add"
+          ]
+        },
+        {
+          "path": "src/score.js",
+          "score": 48.5,
+          "pathBoosted": true,
+          "matched": [
+            "support",
+            "wanted",
+            "enhancement",
+            "help",
+            "proposal",
+            "option"
+          ]
+        },
+        {
+          "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+          "score": 28.3,
+          "pathBoosted": true,
+          "matched": [
+            "source",
+            "enhancement",
+            "proposal",
+            "adapter",
+            "cli",
+            "github"
+          ]
+        }
+      ],
+      "bodyExcerpt": "### Summary\n\nTeams that mirror an open-source project on GitLab cannot use the triage pipeline because the CLI only understands GitHub issue payloads.\n\n### Proposal\n\nAdd a source-neutral adapter, with GitLab implemented first. Keep the report format identical so `src/render.js` does not need provider-specific branches. Update `README.md` and `src/cli.js` with a `--provider` option.",
+      "fileName": "issue-101.md"
+    },
+    {
+      "kind": "issue",
+      "type": "bug",
+      "number": 102,
+      "title": "Bug: Windows backslash paths are not normalized before matching",
+      "url": "https://github.com/lingioo/codex-oss-triage/issues/102",
+      "author": "windows-user-demo",
+      "createdAt": "2026-11-20T03:15:00Z",
+      "updatedAt": "2026-12-12T10:00:00Z",
+      "ageDays": 27,
+      "labels": [
+        "bug",
+        "windows",
+        "confirmed"
+      ],
+      "comments": 2,
+      "reactions": 1,
+      "draft": false,
+      "score": 27,
+      "priority": "low",
+      "reasons": [
+        {
+          "code": "bug",
+          "label": "Bug or regression",
+          "points": 12
+        },
+        {
+          "code": "confirmed",
+          "label": "Confirmed or reproduced",
+          "points": 4
+        },
+        {
+          "code": "age",
+          "label": "Open for 27 days",
+          "points": 4
+        },
+        {
+          "code": "reactions",
+          "label": "1 reaction",
+          "points": 2
+        },
+        {
+          "code": "discussion",
+          "label": "2 comments",
+          "points": 1
+        },
+        {
+          "code": "unassigned",
+          "label": "No assignee yet",
+          "points": 4
+        }
+      ],
+      "likelyFiles": [
+        {
+          "path": "test/scan.test.js",
+          "score": 65.5,
+          "pathBoosted": true,
+          "matched": [
+            "paths",
+            "scan",
+            "add",
+            "file",
+            "index",
+            "path"
+          ]
+        },
+        {
+          "path": "src/scan.js",
+          "score": 55.2,
+          "pathBoosted": true,
+          "matched": [
+            "scan",
+            "local",
+            "file",
+            "index",
+            "path",
+            "src"
+          ]
+        },
+        {
+          "path": "src/render.js",
+          "score": 30.4,
+          "pathBoosted": true,
+          "matched": [
+            "boost",
+            "reproduce",
+            "likely",
+            "add",
+            "run",
+            "cli"
+          ]
+        },
+        {
+          "path": "src/util.js",
+          "score": 24.5,
+          "pathBoosted": true,
+          "matched": [
+            "normalized",
+            "add",
+            "file",
+            "index",
+            "path",
+            "src"
+          ]
+        },
+        {
+          "path": "docs/index.html",
+          "score": 22.8,
+          "pathBoosted": true,
+          "matched": [
+            "matching",
+            "windows",
+            "confirmed",
+            "boost",
+            "mentions",
+            "likely"
+          ]
+        }
+      ],
+      "bodyExcerpt": "### Steps to reproduce\n\n1. Run the CLI on Windows with `--local .`.\n2. Create an issue that mentions `src/scan.js`.\n3. The path boost does not fire when the local file index contains backslashes.\n\n### Expected\n\nLikely-file matching should treat `src\\scan.js` and `src/scan.js` as the same path. Add a test under `test/scan.test.js`.",
+      "fileName": "issue-102.md"
+    },
+    {
+      "kind": "issue",
+      "type": "docs",
+      "number": 103,
+      "title": "Docs: add a copy-paste Codex workflow example",
+      "url": "https://github.com/lingioo/codex-oss-triage/issues/103",
+      "author": "docs-demo",
+      "createdAt": "2026-12-01T09:00:00Z",
+      "updatedAt": "2026-12-13T09:00:00Z",
+      "ageDays": 16,
+      "labels": [
+        "documentation"
+      ],
+      "comments": 1,
+      "reactions": 0,
+      "draft": false,
+      "score": 10,
+      "priority": "low",
+      "reasons": [
+        {
+          "code": "docs",
+          "label": "Documentation improvement",
+          "points": 4
+        },
+        {
+          "code": "age",
+          "label": "Open for 16 days",
+          "points": 2
+        },
+        {
+          "code": "unassigned",
+          "label": "No assignee yet",
+          "points": 4
+        }
+      ],
+      "likelyFiles": [
+        {
+          "path": "docs/index.html",
+          "score": 88.1,
+          "pathBoosted": true,
+          "matched": [
+            "paste",
+            "copy",
+            "workflow",
+            "add",
+            "example",
+            "docs"
+          ]
+        },
+        {
+          "path": "README.md",
+          "score": 79.9,
+          "pathBoosted": true,
+          "matched": [
+            "paste",
+            "example",
+            "docs",
+            "documentation",
+            "codex",
+            "demos"
+          ]
+        },
+        {
+          "path": "src/render.js",
+          "score": 60.2,
+          "pathBoosted": false,
+          "matched": [
+            "copy",
+            "add",
+            "example",
+            "docs",
+            "codex",
+            "resulting"
+          ]
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "score": 54.5,
+          "pathBoosted": false,
+          "matched": [
+            "workflow",
+            "add",
+            "example",
+            "docs",
+            "codex",
+            "complete"
+          ]
+        },
+        {
+          "path": "ROADMAP.md",
+          "score": 33.6,
+          "pathBoosted": false,
+          "matched": [
+            "workflow",
+            "example",
+            "docs",
+            "codex",
+            "mode",
+            "offline"
+          ]
+        }
+      ],
+      "bodyExcerpt": "The README explains the generated prompt, but a complete before/after walkthrough would make the first run easier. Show one issue, the generated brief, and the resulting pull request. Mention offline `--input` mode for demos.",
+      "fileName": "issue-103.md"
+    }
+  ]
+}

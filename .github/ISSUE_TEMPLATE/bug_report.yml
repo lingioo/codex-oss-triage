@@ -1,0 +1,53 @@
+name: Bug report
+description: Something produced an incorrect result, crashed, or failed a documented check.
+title: "Bug: "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve codex-oss-triage. Please avoid pasting private issue content, tokens, or repository secrets.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command or a minimal script.
+      placeholder: |
+        1. Run `codex-oss-triage ...`
+        2. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node.js version, and whether you used a token or offline fixture.
+      placeholder: "Windows 11, Node 22, offline fixture mode"
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output or generated excerpt
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues before opening this report.
+          required: true
+        - label: I removed tokens and private data from the report.
+          required: true
