@@ -1,6 +1,6 @@
 {
   "name": "codex-oss-triage",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turn an open-source backlog into Codex-ready, repository-grounded work briefs.",
   "type": "module",
   "bin": {
@@ -12,13 +12,17 @@
   "files": [
     "bin",
     "src",
+    "schema",
+    "examples/triage.config.json",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "action.yml"
   ],
   "scripts": {
     "test": "node --test",
     "lint": "node scripts/lint.mjs",
+    "schema": "node scripts/validate-schema.mjs",
     "demo": "node bin/codex-oss-triage.js --repo lingioo/codex-oss-triage --local . --input examples/sample-issues.json --out examples/demo-output --limit 5 --format both"
   },
   "engines": {

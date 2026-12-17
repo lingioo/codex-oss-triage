@@ -18,11 +18,11 @@
 
 | File | Match | Score |
 | --- | --- | ---: |
-| `README.md` | repositories, gitlab, source, wanted, help, first · path boost | 103.7 |
-| `src/cli.js` | source, help, option, render, format, project · path boost | 75.6 |
-| `src/render.js` | update, first, keep, render, format, add · path boost | 68.0 |
-| `src/score.js` | support, wanted, enhancement, help, proposal, option · path boost | 48.5 |
-| `.github/ISSUE_TEMPLATE/feature_request.yml` | source, enhancement, proposal, adapter, cli, github · path boost | 28.3 |
+| `README.md` | repositories, gitlab, source, wanted, help, specific · path boost | 110.3 |
+| `src/cli.js` | source, help, option, render, format, project · path boost | 77.4 |
+| `src/render.js` | update, first, keep, render, add, format · path boost | 69.1 |
+| `src/score.js` | support, wanted, enhancement, help, proposal, option · path boost | 51.0 |
+| `.github/ISSUE_TEMPLATE/feature_request.yml` | source, enhancement, proposal, adapter, cli, github · path boost | 30.0 |
 
 ## Original report excerpt
 

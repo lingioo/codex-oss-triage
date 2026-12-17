@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "security": 35,
+    "bug": 15,
+    "criticalLabel": 20,
+    "ageMax": 20,
+    "reactionsMax": 12,
+    "draftPr": -10
+  }
+}

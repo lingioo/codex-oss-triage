@@ -29,7 +29,17 @@ for (const file of files) {
   }
 }
 
-const required = ['README.md', 'LICENSE', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md'];
+const required = [
+  'README.md',
+  'LICENSE',
+  'CHANGELOG.md',
+  'CONTRIBUTING.md',
+  'SECURITY.md',
+  'CODE_OF_CONDUCT.md',
+  'action.yml',
+  'schema/report.schema.json',
+  'docs/index.html',
+];
 const missing = required.filter(name => !fs.existsSync(path.join(root, name)));
 if (missing.length > 0) {
   console.error(`missing required files: ${missing.join(', ')}`);
@@ -42,4 +52,20 @@ if (!packageJson.name || !packageJson.version || packageJson.type !== 'module') 
   process.exit(1);
 }
 
-console.log(`lint ok (${files.length} JavaScript files checked)`);
+for (const versionFile of ['src/cli.js', 'src/triage.js', 'src/github.js']) {
+  if (!fs.readFileSync(path.join(root, versionFile), 'utf8').includes(packageJson.version)) {
+    console.error(`${versionFile} does not contain package version ${packageJson.version}`);
+    process.exit(1);
+  }
+}
+
+const schemaCheck = spawnSync(process.execPath, [path.join(root, 'scripts', 'validate-schema.mjs')], {
+  cwd: root,
+  encoding: 'utf8',
+});
+if (schemaCheck.status !== 0) {
+  console.error(schemaCheck.stderr || schemaCheck.stdout);
+  process.exit(1);
+}
+
+console.log(`lint ok (${files.length} JavaScript files checked; ${schemaCheck.stdout.trim()})`);

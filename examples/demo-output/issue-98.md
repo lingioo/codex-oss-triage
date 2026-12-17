@@ -19,11 +19,11 @@
 
 | File | Match | Score |
 | --- | --- | ---: |
-| `src/github.js` | response, api, githuberror, githubrequest, triage, message · path boost | 81.8 |
-| `src/render.js` | avoid, api, security, end, details, triage · path boost | 56.8 |
-| `test/github.test.js` | errors, response, api, githuberror, githubrequest, triage · path boost | 56.3 |
-| `test/triage.test.js` | response, api, high, triage, status, add · path boost | 43.3 |
-| `src/score.js` | security, high, proposal, related, secrets, triage · path boost | 36.2 |
+| `src/github.js` | response, api, githuberror, githubrequest, triage, message · path boost | 83.8 |
+| `src/render.js` | avoid, api, security, end, details, problem · path boost | 58.7 |
+| `test/github.test.js` | errors, response, api, githuberror, githubrequest, triage · path boost | 56.1 |
+| `test/triage.test.js` | response, api, high, triage, status, add · path boost | 44.6 |
+| `src/score.js` | security, high, proposal, related, secrets, triage · path boost | 36.7 |
 
 ## Original report excerpt
 

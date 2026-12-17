@@ -1,9 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { loadConfig } from './config.js';
 import { buildReport } from './triage.js';
 import { writeReport } from './render.js';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.2.0';
 
 const HELP = `codex-oss-triage ${VERSION}
 Turn an open-source backlog into Codex-ready, repository-grounded work briefs.
@@ -22,6 +23,7 @@ Options:
       --prs-only            Exclude issues
       --format <mode>       md, json, or both (default: both)
   -i, --input <file>        Read a GitHub issues JSON fixture instead of the API
+  -c, --config <file>       JSON file with custom scoring weights
       --max-pages <number>  Maximum GitHub issue pages to scan (default: 5)
   -h, --help                Show this help
   -v, --version             Print the version
@@ -50,6 +52,7 @@ export function parseArgs(argv) {
     includePrs: true,
     includeIssues: true,
     input: undefined,
+    config: undefined,
     maxPages: 5,
     help: false,
     version: false,
@@ -125,6 +128,13 @@ export function parseArgs(argv) {
       case '--input': {
         const [value, next] = valueOf(flag, index, inline);
         options.input = value;
+        index = next;
+        break;
+      }
+      case '-c':
+      case '--config': {
+        const [value, next] = valueOf(flag, index, inline);
+        options.config = value;
         index = next;
         break;
       }
@@ -209,6 +219,17 @@ export async function run(argv = process.argv.slice(2)) {
     }
   }
 
+  let weights;
+  if (options.config) {
+    try {
+      weights = (await loadConfig(options.config)).weights;
+    } catch (error) {
+      console.error(`error: ${error.message}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
+
   const shaped = input ? inputShape(input) : { items: null, repositoryMeta: null };
   if (!options.repo && shaped.repositoryMeta?.full_name) options.repo = shaped.repositoryMeta.full_name;
   if (!options.repo) {
@@ -236,6 +257,7 @@ export async function run(argv = process.argv.slice(2)) {
       minScore: options.minScore,
       issueItems: shaped.items,
       repositoryMeta: shaped.repositoryMeta,
+      weights,
       maxPages: options.maxPages,
       extraIgnorePrefixes,
       fetchImpl: globalThis.fetch,

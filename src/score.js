@@ -1,3 +1,4 @@
+import { normalizeWeights } from './config.js';
 import { daysSince } from './util.js';
 
 const SECURITY_RE = /\b(security|cve-\d+|vulnerabilit(?:y|ies)|xss|csrf|ssrf|sql injection|command injection|path traversal|auth(?:entication|orization)? bypass|leak(?:s|ed|ing)? (?:secrets?|tokens?|credentials?))\b/i;
@@ -51,6 +52,7 @@ export function priorityBand(score) {
  */
 export function scoreItem(item, options = {}) {
   const { now = new Date() } = options;
+  const weights = normalizeWeights(options.weights);
   const { kind, type, labels } = classifyItem(item);
   const reasons = [];
   let score = 0;
@@ -61,41 +63,45 @@ export function scoreItem(item, options = {}) {
     reasons.push({ code, label, points });
   };
 
-  if (type === 'security') add('security', 'Security-related issue', 25);
-  else if (type === 'bug') add('bug', 'Bug or regression', 12);
-  else if (type === 'docs') add('docs', 'Documentation improvement', 4);
-  else if (type === 'feature') add('feature', 'Feature request', 5);
-  else if (type === 'maintenance') add('maintenance', 'Maintenance task', 4);
+  if (type === 'security') add('security', 'Security-related issue', weights.security);
+  else if (type === 'bug') add('bug', 'Bug or regression', weights.bug);
+  else if (type === 'docs') add('docs', 'Documentation improvement', weights.docs);
+  else if (type === 'feature') add('feature', 'Feature request', weights.feature);
+  else if (type === 'maintenance') add('maintenance', 'Maintenance task', weights.maintenance);
 
   if (hasLabel(labels, /\b(critical|blocker|p0|priority:\s*critical)\b/i)) {
-    add('critical-label', 'Critical / blocker label', 18);
+    add('critical-label', 'Critical / blocker label', weights.criticalLabel);
   } else if (hasLabel(labels, /\b(high|p1|priority:\s*high|important)\b/i)) {
-    add('high-label', 'High-priority label', 10);
+    add('high-label', 'High-priority label', weights.highLabel);
   }
-  if (hasLabel(labels, /\bregression\b/i) && type !== 'bug') add('regression-label', 'Regression label', 8);
-  if (hasLabel(labels, /\bconfirmed\b|\breproduced\b/i)) add('confirmed', 'Confirmed or reproduced', 4);
-  if (hasLabel(labels, /\bhelp wanted\b/i)) add('help-wanted', 'Help wanted', 4);
-  if (hasLabel(labels, /\b(needs[- ]triage|untriaged|triage)\b/i)) add('needs-triage', 'Needs triage', 5);
-  if (hasLabel(labels, /\bbreaking\b/i)) add('breaking', 'Potentially breaking change', 8);
+  if (hasLabel(labels, /\bregression\b/i) && type !== 'bug') add('regression-label', 'Regression label', weights.regressionLabel);
+  if (hasLabel(labels, /\bconfirmed\b|\breproduced\b/i)) add('confirmed', 'Confirmed or reproduced', weights.confirmed);
+  if (hasLabel(labels, /\bhelp wanted\b/i)) add('help-wanted', 'Help wanted', weights.helpWanted);
+  if (hasLabel(labels, /\b(needs[- ]triage|untriaged|triage)\b/i)) add('needs-triage', 'Needs triage', weights.needsTriage);
+  if (hasLabel(labels, /\bbreaking\b/i)) add('breaking', 'Potentially breaking change', weights.breaking);
 
   const ageDays = daysSince(item.created_at, now);
-  const agePoints = Math.min(30, Math.floor(ageDays / 6));
+  const agePoints = Math.min(weights.ageMax, Math.floor((ageDays / 6) * (weights.ageMax / 30)));
   add('age', `Open for ${ageDays} day${ageDays === 1 ? '' : 's'}`, agePoints);
 
   const reactions = Number(item.reactions?.total_count ?? 0);
-  if (reactions > 0) add('reactions', `${reactions} reaction${reactions === 1 ? '' : 's'}`, Math.min(10, reactions * 2));
+  if (reactions > 0) {
+    add('reactions', `${reactions} reaction${reactions === 1 ? '' : 's'}`, Math.min(weights.reactionsMax, reactions * 2));
+  }
 
   const comments = Number(item.comments ?? 0);
-  if (comments >= 2) add('discussion', `${comments} comments`, Math.min(6, Math.floor(comments / 2)));
+  if (comments >= 2) {
+    add('discussion', `${comments} comments`, Math.min(weights.commentsMax, Math.floor(comments / 2)));
+  }
 
   if (kind === 'pull') {
-    add('open-pr', 'Open pull request', 8);
-    if (item.draft) add('draft', 'Draft pull request', -15);
+    add('open-pr', 'Open pull request', weights.openPr);
+    if (item.draft) add('draft', 'Draft pull request', weights.draftPr);
     const reviewers = item.requested_reviewers?.length ?? 0;
-    if (reviewers > 0) add('review-requested', 'Review requested', 8);
-    if (hasLabel(labels, /\bneeds[- ]review\b|\breview\b/i)) add('needs-review', 'Needs review label', 6);
+    if (reviewers > 0) add('review-requested', 'Review requested', weights.reviewRequested);
+    if (hasLabel(labels, /\bneeds[- ]review\b|\breview\b/i)) add('needs-review', 'Needs review label', weights.needsReview);
   } else if ((item.assignees?.length ?? 0) === 0) {
-    add('unassigned', 'No assignee yet', 4);
+    add('unassigned', 'No assignee yet', weights.unassigned);
   }
 
   const bounded = Math.max(0, Math.min(100, Math.round(score)));

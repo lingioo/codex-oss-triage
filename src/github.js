@@ -40,7 +40,7 @@ export async function githubRequest(path, options = {}) {
   const url = /^https?:\/\//i.test(path) ? path : `${apiBase.replace(/\/$/, '')}${path}`;
   const headers = {
     Accept: accept,
-    'User-Agent': 'codex-oss-triage/0.1.0',
+    'User-Agent': 'codex-oss-triage/0.2.0',
     'X-GitHub-Api-Version': '2022-11-28',
   };
   if (token) headers.Authorization = `Bearer ${token}`;

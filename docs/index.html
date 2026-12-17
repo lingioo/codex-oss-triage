@@ -32,7 +32,7 @@
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="dot"></span> v0.1.0 · MIT · zero runtime dependencies</div>
+        <div class="eyebrow"><span class="dot"></span> v0.2.0 · MIT · zero runtime dependencies</div>
         <h1>Turn issues into <span>Codex-ready</span> work briefs.</h1>
         <p class="lede">
           Open-source maintainers spend hours turning vague reports into actionable tasks.
@@ -59,7 +59,7 @@
           </div>
           <pre><code><span class="prompt">$</span> codex-oss-triage --repo owner/project --local .
 
-<span class="muted">codex-oss-triage 0.1.0</span>
+<span class="muted">codex-oss-triage 0.2.0</span>
 Repository: owner/project
 Indexed 1,284 local files; fetched 63 open items; included 20.
 Top item: #42 CSV parser fails on quoted commas (priority 72/100)
@@ -164,19 +164,19 @@ Wrote 22 files to ./triage</code></pre>
       </article>
       <article class="feature">
         <h3>Explainable scoring</h3>
-        <p>Heuristics shown in plain language. You can disagree with a score and still use the brief.</p>
+        <p>Heuristics shown in plain language, with custom weights through one JSON config file. You can disagree with a score and still use the brief.</p>
       </article>
       <article class="feature">
         <h3>Works offline</h3>
-        <p>Feed saved GitHub JSON with <code>--input</code> for repeatable demos, air-gapped reviews, or tests.</p>
+        <p>Feed saved GitHub JSON with <code>--input</code>, and validate reports against the published JSON Schema.</p>
       </article>
       <article class="feature">
         <h3>PR review briefs</h3>
         <p>Pull requests get review-focused criteria: diff against intent, test coverage, compatibility, and clear recommendations.</p>
       </article>
       <article class="feature">
-        <h3>Library + CLI</h3>
-        <p>Use the command directly or import <code>buildReport</code> and <code>writeReport</code> in your own maintainer tooling.</p>
+        <h3>Action + library</h3>
+        <p>Drop it into a workflow with the composite GitHub Action, or import <code>buildReport</code> and <code>writeReport</code> in your own tooling.</p>
       </article>
     </section>
 

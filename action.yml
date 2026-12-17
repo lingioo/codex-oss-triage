@@ -1,0 +1,98 @@
+name: Codex OSS Triage
+description: Generate Codex-ready, repository-grounded work briefs from open issues and pull requests.
+author: lingioo
+branding:
+  icon: list
+  color: purple
+
+inputs:
+  repo:
+    description: Repository in owner/name form (usually ${{ github.repository }}).
+    required: true
+  local:
+    description: Local checkout to index.
+    required: false
+    default: .
+  out:
+    description: Directory for the generated index, briefs, and report.json.
+    required: false
+    default: triage
+  limit:
+    description: Maximum number of work items to include. Use 0 for all.
+    required: false
+    default: '20'
+  min-score:
+    description: Minimum priority score from 0 to 100.
+    required: false
+    default: '0'
+  include-prs:
+    description: Set to false to exclude pull requests.
+    required: false
+    default: 'true'
+  config:
+    description: Optional path to a JSON config file with custom scoring weights.
+    required: false
+    default: ''
+  token:
+    description: Token used to read issues and pull requests.
+    required: false
+    default: ${{ github.token }}
+  upload-artifact:
+    description: Upload the generated directory as a workflow artifact.
+    required: false
+    default: 'true'
+  artifact-name:
+    description: Name of the uploaded workflow artifact.
+    required: false
+    default: codex-oss-triage
+
+outputs:
+  out:
+    description: Directory containing generated triage files.
+    value: ${{ steps.triage.outputs.out }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Generate triage briefs
+      id: triage
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_LOCAL: ${{ inputs.local }}
+        INPUT_OUT: ${{ inputs.out }}
+        INPUT_LIMIT: ${{ inputs.limit }}
+        INPUT_MIN_SCORE: ${{ inputs.min-score }}
+        INPUT_INCLUDE_PRS: ${{ inputs.include-prs }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: |
+        args=(
+          --repo "$INPUT_REPO"
+          --local "$INPUT_LOCAL"
+          --out "$INPUT_OUT"
+          --limit "$INPUT_LIMIT"
+          --min-score "$INPUT_MIN_SCORE"
+          --format both
+        )
+        if [ "$INPUT_INCLUDE_PRS" = "false" ]; then
+          args+=(--issues-only)
+        fi
+        if [ -n "$INPUT_CONFIG" ]; then
+          args+=(--config "$INPUT_CONFIG")
+        fi
+        node "$GITHUB_ACTION_PATH/bin/codex-oss-triage.js" "${args[@]}"
+        echo "out=$INPUT_OUT" >> "$GITHUB_OUTPUT"
+
+    - name: Upload triage artifact
+      if: ${{ inputs.upload-artifact == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ inputs.out }}
+        if-no-files-found: error

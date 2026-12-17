@@ -96,6 +96,7 @@ codex-oss-triage --repo owner/name [options]
       --prs-only            Exclude issues
       --format <mode>       md, json, or both (default: both)
   -i, --input <file>        Read a GitHub issues JSON fixture instead of the API
+  -c, --config <file>       JSON file with custom scoring weights
       --max-pages <number>  Maximum GitHub issue pages to scan (default: 5)
   -h, --help                Show help
   -v, --version             Print the version
@@ -115,6 +116,9 @@ codex-oss-triage --repo owner/project --local . --format json
 
 # Work from a saved GitHub API response (air-gapped or repeatable demos)
 codex-oss-triage --repo owner/project --local . --input issues.json --out triage
+
+# Apply project-specific weights
+codex-oss-triage --repo owner/project --local . --config examples/triage.config.json
 ```
 
 ## How scoring works
@@ -142,6 +146,24 @@ Scores are intentionally transparent; they are not a prediction model. Each brie
 
 Scores are clamped to 0–100 and grouped into `critical` (75+), `high` (55–74), `medium` (35–54), and `low` (<35).
 
+### Custom weights
+
+Pass `--config` with a JSON file to override any subset of weights:
+
+```json
+{
+  "weights": {
+    "security": 35,
+    "bug": 15,
+    "ageMax": 20,
+    "reactionsMax": 12,
+    "draftPr": -10
+  }
+}
+```
+
+Missing keys keep their defaults. The effective weights are written to `report.json` so a score can always be reproduced. Invalid keys, non-numeric values, and negative values for non-`draftPr` weights produce a clear error. See [`examples/triage.config.json`](examples/triage.config.json) for a ready-to-copy file.
+
 ### Likely-file matching
 
 The local checkout is indexed with a small lexical IDF scorer. It looks at file paths and text previews, skips dependency/build/VCS folders and binary files, and weights:
@@ -154,6 +176,38 @@ The local checkout is indexed with a small lexical IDF scorer. It looks at file 
 For code-centric work (bugs, security, features, maintenance, and PR review), prose-heavy documentation files are downweighted unless the report explicitly names them, so a chatty README does not crowd out the implementation file.
 
 Matching is deliberately local and deterministic. It works best when issue authors mention concrete files, symbols, or error messages, and it tells Codex to locate files itself when no strong match exists.
+
+## Use it as a GitHub Action
+
+The repository root is a composite action. It runs the CLI against the checked-out repository, defaults the token to `github.token`, and uploads the generated directory as an artifact:
+
+```yaml
+name: Weekly triage
+
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lingioo/codex-oss-triage@v0.2.0
+        with:
+          repo: ${{ github.repository }}
+          local: .
+          out: triage
+          limit: 20
+          config: .github/triage.config.json   # optional
+          upload-artifact: 'true'
+```
+
+Set `include-prs: 'false'` to skip pull requests, `min-score` to filter low-priority items, or `artifact-name` to change the uploaded artifact name.
 
 ## Use it as a library
 
@@ -182,12 +236,12 @@ The CLI is a thin wrapper around this API. See [`src/index.js`](src/index.js) fo
 
 ## Status and roadmap
 
-`v0.1.0` is the first usable release: GitHub issues/PRs, deterministic scoring, local file matching, Markdown/JSON output, offline fixtures, and 28 tests. Planned next steps are tracked in [ROADMAP.md](ROADMAP.md):
+`v0.2.0` adds custom scoring weights, a published JSON Schema for `report.json`, and a composite GitHub Action. The project includes GitHub issues/PRs, deterministic scoring, local file matching, Markdown/JSON output, offline fixtures, and 37 tests. Planned next steps are tracked in [ROADMAP.md](ROADMAP.md):
 
 - more source adapters (GitLab, Gitea, Jira),
-- optional review-history signals and label configuration,
-- JSON Schema for `report.json`,
-- a GitHub Action wrapper for scheduled triage artifacts.
+- optional review-history signals and label aliases,
+- configurable file-matching weights,
+- a scheduled artifact example for the GitHub Action.
 
 Feature requests and bug reports are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 

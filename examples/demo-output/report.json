@@ -1,9 +1,31 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T19:42:15.576Z",
+  "generatedAt": "2026-12-17T20:06:12.494Z",
   "tool": {
     "name": "codex-oss-triage",
-    "version": "0.1.0"
+    "version": "0.2.0"
+  },
+  "weights": {
+    "security": 25,
+    "bug": 12,
+    "feature": 5,
+    "docs": 4,
+    "maintenance": 4,
+    "criticalLabel": 18,
+    "highLabel": 10,
+    "regressionLabel": 8,
+    "confirmed": 4,
+    "helpWanted": 4,
+    "needsTriage": 5,
+    "breaking": 8,
+    "ageMax": 30,
+    "reactionsMax": 10,
+    "commentsMax": 6,
+    "openPr": 8,
+    "draftPr": -15,
+    "reviewRequested": 8,
+    "needsReview": 6,
+    "unassigned": 4
   },
   "repository": {
     "fullName": "lingioo/codex-oss-triage",
@@ -21,7 +43,7 @@
     "fetched": 5,
     "afterFilters": 5,
     "included": 5,
-    "scannedFiles": 39,
+    "scannedFiles": 47,
     "byType": {
       "security": 1,
       "review": 1,
@@ -97,7 +119,7 @@
       "likelyFiles": [
         {
           "path": "src/github.js",
-          "score": 81.8,
+          "score": 83.8,
           "pathBoosted": true,
           "matched": [
             "response",
@@ -110,7 +132,7 @@
         },
         {
           "path": "src/render.js",
-          "score": 56.8,
+          "score": 58.7,
           "pathBoosted": true,
           "matched": [
             "avoid",
@@ -118,12 +140,12 @@
             "security",
             "end",
             "details",
-            "triage"
+            "problem"
           ]
         },
         {
           "path": "test/github.test.js",
-          "score": 56.3,
+          "score": 56.1,
           "pathBoosted": true,
           "matched": [
             "errors",
@@ -136,7 +158,7 @@
         },
         {
           "path": "test/triage.test.js",
-          "score": 43.3,
+          "score": 44.6,
           "pathBoosted": true,
           "matched": [
             "response",
@@ -149,7 +171,7 @@
         },
         {
           "path": "src/score.js",
-          "score": 36.2,
+          "score": 36.7,
           "pathBoosted": true,
           "matched": [
             "security",
@@ -222,66 +244,66 @@
       ],
       "likelyFiles": [
         {
-          "path": "README.md",
-          "score": 85.7,
+          "path": "schema/report.schema.json",
+          "score": 104.9,
           "pathBoosted": true,
           "matched": [
             "schema",
             "breaking",
             "report",
-            "json",
             "review",
-            "sample"
+            "json",
+            "contract"
+          ]
+        },
+        {
+          "path": "README.md",
+          "score": 87.4,
+          "pathBoosted": true,
+          "matched": [
+            "schema",
+            "breaking",
+            "report",
+            "review",
+            "json",
+            "adds"
           ]
         },
         {
           "path": "src/render.js",
-          "score": 50.9,
+          "score": 51.3,
           "pathBoosted": false,
           "matched": [
             "add",
             "report",
-            "json",
             "review",
-            "changed",
-            "object"
+            "json",
+            "stable",
+            "whether"
           ]
         },
         {
-          "path": "test/triage.test.js",
-          "score": 32.8,
-          "pathBoosted": false,
-          "matched": [
-            "add",
-            "report",
-            "json",
-            "review",
-            "adds",
-            "maintainer"
-          ]
-        },
-        {
-          "path": "package.json",
-          "score": 26.2,
+          "path": "scripts/validate-schema.mjs",
+          "score": 39,
           "pathBoosted": true,
           "matched": [
+            "schema",
+            "report",
             "json",
-            "tools",
-            "sample",
-            "format",
-            "readme"
+            "visible",
+            "object",
+            "format"
           ]
         },
         {
-          "path": "src/score.js",
-          "score": 24.5,
-          "pathBoosted": false,
+          "path": "test/schema.test.js",
+          "score": 34.1,
+          "pathBoosted": true,
           "matched": [
-            "add",
-            "breaking",
-            "review",
-            "maintainer",
-            "readme"
+            "schema",
+            "report",
+            "json",
+            "validates"
           ]
         }
       ],
@@ -342,7 +364,7 @@
       "likelyFiles": [
         {
           "path": "README.md",
-          "score": 103.7,
+          "score": 110.3,
           "pathBoosted": true,
           "matched": [
             "repositories",
@@ -350,12 +372,12 @@
             "source",
             "wanted",
             "help",
-            "first"
+            "specific"
           ]
         },
         {
           "path": "src/cli.js",
-          "score": 75.6,
+          "score": 77.4,
           "pathBoosted": true,
           "matched": [
             "source",
@@ -368,20 +390,20 @@
         },
         {
           "path": "src/render.js",
-          "score": 68,
+          "score": 69.1,
           "pathBoosted": true,
           "matched": [
             "update",
             "first",
             "keep",
             "render",
-            "format",
-            "add"
+            "add",
+            "format"
           ]
         },
         {
           "path": "src/score.js",
-          "score": 48.5,
+          "score": 51,
           "pathBoosted": true,
           "matched": [
             "support",
@@ -394,7 +416,7 @@
         },
         {
           "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
-          "score": 28.3,
+          "score": 30,
           "pathBoosted": true,
           "matched": [
             "source",
@@ -464,7 +486,7 @@
       "likelyFiles": [
         {
           "path": "test/scan.test.js",
-          "score": 65.5,
+          "score": 66.6,
           "pathBoosted": true,
           "matched": [
             "paths",
@@ -472,59 +494,59 @@
             "add",
             "file",
             "index",
-            "path"
+            "src"
           ]
         },
         {
           "path": "src/scan.js",
-          "score": 55.2,
+          "score": 55.7,
           "pathBoosted": true,
           "matched": [
             "scan",
             "local",
             "file",
             "index",
-            "path",
-            "src"
+            "src",
+            "test"
           ]
         },
         {
           "path": "src/render.js",
-          "score": 30.4,
+          "score": 31.5,
           "pathBoosted": true,
           "matched": [
             "boost",
             "reproduce",
             "likely",
             "add",
-            "run",
-            "cli"
+            "cli",
+            "run"
           ]
         },
         {
           "path": "src/util.js",
-          "score": 24.5,
+          "score": 25.3,
           "pathBoosted": true,
           "matched": [
             "normalized",
             "add",
             "file",
             "index",
-            "path",
-            "src"
+            "src",
+            "test"
           ]
         },
         {
-          "path": "docs/index.html",
-          "score": 22.8,
+          "path": "src/cli.js",
+          "score": 23.1,
           "pathBoosted": true,
           "matched": [
-            "matching",
-            "windows",
-            "confirmed",
-            "boost",
-            "mentions",
-            "likely"
+            "scan",
+            "cli",
+            "run",
+            "local",
+            "file",
+            "index"
           ]
         }
       ],
@@ -568,67 +590,67 @@
       ],
       "likelyFiles": [
         {
-          "path": "docs/index.html",
-          "score": 88.1,
+          "path": "README.md",
+          "score": 100.6,
           "pathBoosted": true,
           "matched": [
             "paste",
             "copy",
             "workflow",
-            "add",
             "example",
-            "docs"
+            "documentation",
+            "codex"
           ]
         },
         {
-          "path": "README.md",
-          "score": 79.9,
+          "path": "docs/index.html",
+          "score": 86.3,
           "pathBoosted": true,
           "matched": [
             "paste",
+            "copy",
+            "add",
+            "workflow",
             "example",
-            "docs",
-            "documentation",
-            "codex",
-            "demos"
+            "codex"
           ]
         },
         {
           "path": "src/render.js",
-          "score": 60.2,
+          "score": 62.2,
           "pathBoosted": false,
           "matched": [
             "copy",
             "add",
             "example",
-            "docs",
             "codex",
+            "docs",
             "resulting"
           ]
         },
         {
           "path": "CONTRIBUTING.md",
-          "score": 54.5,
+          "score": 56.2,
           "pathBoosted": false,
           "matched": [
-            "workflow",
             "add",
+            "workflow",
             "example",
-            "docs",
             "codex",
+            "docs",
             "complete"
           ]
         },
         {
-          "path": "ROADMAP.md",
-          "score": 33.6,
+          "path": "CHANGELOG.md",
+          "score": 41.4,
           "pathBoosted": false,
           "matched": [
             "workflow",
             "example",
-            "docs",
+            "documentation",
             "codex",
-            "mode",
+            "docs",
             "offline"
           ]
         }

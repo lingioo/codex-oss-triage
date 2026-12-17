@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/lingioo/codex-oss-triage/main/schema/report.schema.json",
+  "title": "codex-oss-triage report v1",
+  "description": "Machine-readable output from codex-oss-triage. The schemaVersion field identifies this contract.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "tool",
+    "weights",
+    "repository",
+    "stats",
+    "items"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "const": "codex-oss-triage" },
+        "version": { "type": "string" }
+      }
+    },
+    "weights": { "$ref": "#/$defs/weights" },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fullName",
+        "owner",
+        "name",
+        "url",
+        "description",
+        "defaultBranch",
+        "stars",
+        "forks",
+        "openIssues",
+        "language"
+      ],
+      "properties": {
+        "fullName": { "type": "string" },
+        "owner": { "type": "string" },
+        "name": { "type": "string" },
+        "url": { "type": "string" },
+        "description": { "type": "string" },
+        "defaultBranch": { "type": "string" },
+        "stars": { "type": ["integer", "null"] },
+        "forks": { "type": ["integer", "null"] },
+        "openIssues": { "type": ["integer", "null"] },
+        "language": { "type": ["string", "null"] }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fetched",
+        "afterFilters",
+        "included",
+        "scannedFiles",
+        "byType",
+        "byPriority",
+        "pullRequests"
+      ],
+      "properties": {
+        "fetched": { "type": "integer", "minimum": 0 },
+        "afterFilters": { "type": "integer", "minimum": 0 },
+        "included": { "type": "integer", "minimum": 0 },
+        "scannedFiles": { "type": "integer", "minimum": 0 },
+        "byType": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "byPriority": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+        "pullRequests": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "security",
+        "bug",
+        "feature",
+        "docs",
+        "maintenance",
+        "criticalLabel",
+        "highLabel",
+        "regressionLabel",
+        "confirmed",
+        "helpWanted",
+        "needsTriage",
+        "breaking",
+        "ageMax",
+        "reactionsMax",
+        "commentsMax",
+        "openPr",
+        "draftPr",
+        "reviewRequested",
+        "needsReview",
+        "unassigned"
+      ],
+      "properties": {
+        "security": { "type": "number" },
+        "bug": { "type": "number" },
+        "feature": { "type": "number" },
+        "docs": { "type": "number" },
+        "maintenance": { "type": "number" },
+        "criticalLabel": { "type": "number" },
+        "highLabel": { "type": "number" },
+        "regressionLabel": { "type": "number" },
+        "confirmed": { "type": "number" },
+        "helpWanted": { "type": "number" },
+        "needsTriage": { "type": "number" },
+        "breaking": { "type": "number" },
+        "ageMax": { "type": "number", "minimum": 0 },
+        "reactionsMax": { "type": "number", "minimum": 0 },
+        "commentsMax": { "type": "number", "minimum": 0 },
+        "openPr": { "type": "number" },
+        "draftPr": { "type": "number" },
+        "reviewRequested": { "type": "number" },
+        "needsReview": { "type": "number" },
+        "unassigned": { "type": "number" }
+      }
+    },
+    "reason": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "label", "points"],
+      "properties": {
+        "code": { "type": "string" },
+        "label": { "type": "string" },
+        "points": { "type": "number" }
+      }
+    },
+    "likelyFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "score", "pathBoosted", "matched"],
+      "properties": {
+        "path": { "type": "string" },
+        "score": { "type": "number" },
+        "pathBoosted": { "type": "boolean" },
+        "matched": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "type",
+        "number",
+        "title",
+        "url",
+        "author",
+        "createdAt",
+        "updatedAt",
+        "ageDays",
+        "labels",
+        "comments",
+        "reactions",
+        "draft",
+        "score",
+        "priority",
+        "reasons",
+        "likelyFiles",
+        "bodyExcerpt",
+        "fileName"
+      ],
+      "properties": {
+        "kind": { "enum": ["issue", "pull"] },
+        "type": { "enum": ["security", "bug", "docs", "feature", "question", "maintenance", "review", "other"] },
+        "number": { "type": "integer", "minimum": 0 },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "author": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "ageDays": { "type": "integer", "minimum": 0 },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "comments": { "type": "integer", "minimum": 0 },
+        "reactions": { "type": "integer", "minimum": 0 },
+        "draft": { "type": "boolean" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "priority": { "enum": ["critical", "high", "medium", "low"] },
+        "reasons": { "type": "array", "items": { "$ref": "#/$defs/reason" } },
+        "likelyFiles": { "type": "array", "items": { "$ref": "#/$defs/likelyFile" } },
+        "bodyExcerpt": { "type": "string" },
+        "fileName": { "type": "string", "pattern": "^(issue|pr)-[0-9]+\\.md$" }
+      }
+    }
+  }
+}

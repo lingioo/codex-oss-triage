@@ -11,15 +11,23 @@ This roadmap is deliberately short and outcome-oriented. Priorities may shift ba
 - [x] JSON report and offline fixture mode
 - [x] Tests, CI, contribution docs, and docs site
 
-## v0.2 — portability
+## v0.2 — integrability (shipped)
 
-- [ ] `--exclude` and configuration file support
+- [x] Custom scoring weights through `--config`
+- [x] JSON Schema and dependency-free validation for `report.json`
+- [x] Composite GitHub Action with artifact upload
+- [x] Example config and integration docs
+- [x] Schema checks in lint and CI
+
+## v0.3 — portability
+
+- [ ] `--exclude` patterns for local file indexing
 - [ ] GitLab issue ingestion through a provider-neutral adapter
-- [ ] JSON Schema and validation for `report.json`
-- [ ] Custom weights for labels and scoring signals
-- [ ] GitHub Action example for generating triage artifacts on a schedule
+- [ ] Label aliases and project-specific classification rules
+- [ ] Configurable file-matching weights
+- [ ] A scheduled workflow example using the composite action
 
-## v0.3 — better context
+## v0.4 — better context
 
 - [ ] Use recent commit history to prioritize files changed in related areas
 - [ ] Detect duplicate or closely related issues

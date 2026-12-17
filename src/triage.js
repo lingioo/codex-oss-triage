@@ -1,9 +1,10 @@
+import { normalizeWeights } from './config.js';
 import { fetchOpenItems, fetchRepository, parseRepository } from './github.js';
 import { rankLikelyFiles, scanRepository } from './scan.js';
 import { scoreItem } from './score.js';
 import { clip, stripHtmlComments } from './util.js';
 
-const TOOL_VERSION = '0.1.0';
+const TOOL_VERSION = '0.2.0';
 
 function normalizeLabels(labels) {
   return (labels ?? [])
@@ -82,12 +83,14 @@ export async function buildReport(options = {}) {
     fetchImpl = globalThis.fetch,
     issueItems = null,
     repositoryMeta = null,
+    weights: weightsInput = undefined,
     extraIgnorePrefixes = [],
     maxPages = 5,
   } = options;
 
   const parsed = parseRepository(repo);
   const nowDate = now instanceof Date ? now : new Date(now);
+  const weights = normalizeWeights(weightsInput);
   const offline = Array.isArray(issueItems);
   const meta = repositoryMeta
     ?? (offline ? minimalRepository(parsed) : await fetchRepository(parsed, { token, fetchImpl }));
@@ -105,7 +108,7 @@ export async function buildReport(options = {}) {
     if (isPull && !includePrs) continue;
     if (!isPull && !includeIssues) continue;
 
-    const scored = scoreItem(normalized, { now: nowDate });
+    const scored = scoreItem(normalized, { now: nowDate, weights });
     if (scored.score < minScore) continue;
 
     const likelyFiles = rankLikelyFiles({ ...normalized, type: scored.type }, index, { limit: 5 });
@@ -151,6 +154,7 @@ export async function buildReport(options = {}) {
     schemaVersion: 1,
     generatedAt: nowDate.toISOString(),
     tool: { name: 'codex-oss-triage', version: TOOL_VERSION },
+    weights,
     repository: {
       fullName: meta.full_name ?? parsed.fullName,
       owner: parsed.owner,

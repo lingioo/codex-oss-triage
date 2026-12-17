@@ -15,11 +15,11 @@
 
 | File | Match | Score |
 | --- | --- | ---: |
-| `docs/index.html` | paste, copy, workflow, add, example, docs · path boost | 88.1 |
-| `README.md` | paste, example, docs, documentation, codex, demos · path boost | 79.9 |
-| `src/render.js` | copy, add, example, docs, codex, resulting | 60.2 |
-| `CONTRIBUTING.md` | workflow, add, example, docs, codex, complete | 54.5 |
-| `ROADMAP.md` | workflow, example, docs, codex, mode, offline | 33.6 |
+| `README.md` | paste, copy, workflow, example, documentation, codex · path boost | 100.6 |
+| `docs/index.html` | paste, copy, add, workflow, example, codex · path boost | 86.3 |
+| `src/render.js` | copy, add, example, codex, docs, resulting | 62.2 |
+| `CONTRIBUTING.md` | add, workflow, example, codex, docs, complete | 56.2 |
+| `CHANGELOG.md` | workflow, example, documentation, codex, docs, offline | 41.4 |
 
 ## Original report excerpt
 
@@ -45,11 +45,11 @@ Problem / request excerpt:
 > The README explains the generated prompt, but a complete before/after walkthrough would make the first run easier. Show one issue, the generated brief, and the resulting pull request. Mention offline `--input` mode for demos.
 
 Likely files to inspect first:
-- docs/index.html
 - README.md
+- docs/index.html
 - src/render.js
 - CONTRIBUTING.md
-- ROADMAP.md
+- CHANGELOG.md
 
 Requirements:
 - Verify the current behavior or existing wording that the report refers to.

@@ -18,11 +18,11 @@
 
 | File | Match | Score |
 | --- | --- | ---: |
-| `test/scan.test.js` | paths, scan, add, file, index, path · path boost | 65.5 |
-| `src/scan.js` | scan, local, file, index, path, src · path boost | 55.2 |
-| `src/render.js` | boost, reproduce, likely, add, run, cli · path boost | 30.4 |
-| `src/util.js` | normalized, add, file, index, path, src · path boost | 24.5 |
-| `docs/index.html` | matching, windows, confirmed, boost, mentions, likely · path boost | 22.8 |
+| `test/scan.test.js` | paths, scan, add, file, index, src · path boost | 66.6 |
+| `src/scan.js` | scan, local, file, index, src, test · path boost | 55.7 |
+| `src/render.js` | boost, reproduce, likely, add, cli, run · path boost | 31.5 |
+| `src/util.js` | normalized, add, file, index, src, test · path boost | 25.3 |
+| `src/cli.js` | scan, cli, run, local, file, index · path boost | 23.1 |
 
 ## Original report excerpt
 
@@ -68,7 +68,7 @@ Likely files to inspect first:
 - src/scan.js
 - src/render.js
 - src/util.js
-- docs/index.html
+- src/cli.js
 
 Requirements:
 - Reproduce or confirm the reported behavior and record the result.
